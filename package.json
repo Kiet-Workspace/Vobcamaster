@@ -1,0 +1,19 @@
+{
+  "name": "vocabmaster",
+  "version": "1.0.0",
+  "description": "Offline English learning app: 3000+ words with IPA, spaced repetition, quizzes, storytelling, grammar A1–C1 and an unlimited grammar-exercise generator (VI/EN interface).",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/ui.e2e.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "playwright": "~1.63.0"
+  }
+}

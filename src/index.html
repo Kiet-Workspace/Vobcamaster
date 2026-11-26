@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="VocabMaster – 3000+ English words and phrases with IPA, spaced repetition, quizzes, grammar review (A1–C1) and an unlimited grammar-exercise generator. Works offline.">
+<meta name="theme-color" content="#4f46e5">
+<title>VocabMaster – 3000 từ vựng tiếng Anh</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<!--@styles-->
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo" data-act="tab" data-tab="dict"><div class="logo-mark" id="icLogo"></div><div><b>VocabMaster</b><small>3000+ từ &amp; cụm từ thông dụng</small></div></div>
+  <nav class="tabs">
+    <button class="tab on" data-act="tab" data-tab="dict"><span id="icT1"></span><span class="lbl">Từ điển</span></button>
+    <button class="tab" data-act="tab" data-tab="study"><span id="icT2"></span><span class="lbl">Học</span><span class="dot" id="dueDot" hidden></span></button>
+    <button class="tab" data-act="tab" data-tab="quiz"><span id="icT3"></span><span class="lbl">Luyện tập</span></button>
+    <button class="tab" data-act="tab" data-tab="story"><span id="icT5"></span><span class="lbl">Kể chuyện</span></button>
+    <button class="tab" data-act="tab" data-tab="gram"><span id="icT6"></span><span class="lbl">Ngữ pháp</span></button>
+    <button class="tab" data-act="tab" data-tab="ex" title="Bài tập ngữ pháp"><span id="icT7"></span><span class="lbl">Bài tập</span></button>
+    <button class="tab" data-act="tab" data-tab="stats"><span id="icT4"></span><span class="lbl">Tiến độ</span></button>
+  </nav>
+  <button class="ib" data-act="theme" id="themeBtn" aria-label="Đổi giao diện" style="width:38px;height:38px"></button>
+  <button class="ib langb" data-act="lang" id="langBtn" style="height:38px"></button>
+</div></header>
+
+<main class="wrap">
+<!-- TỪ ĐIỂN -->
+<section id="v-dict">
+  <div class="hero"><div class="hero-in">
+    <div><h1>Từ vựng tiếng Anh thông dụng</h1><p>Mỗi mục có nghĩa tiếng Việt, định nghĩa Anh–Anh và một câu ví dụ hoàn chỉnh.</p></div>
+    <div class="search"><span id="icSearch"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm từ, nghĩa tiếng Việt hoặc định nghĩa…" aria-label="Tìm kiếm"><button class="clr ib" id="clr" data-act="clear" hidden aria-label="Xóa"></button></div>
+    <div class="hstats" id="hstats"></div>
+  </div></div>
+  <div class="toolbar">
+    <div class="chips" id="lvChips"></div>
+    <div class="filters">
+      <select class="sel" id="fTopic" aria-label="Chủ đề"></select>
+      <select class="sel" id="fPos" aria-label="Loại từ"></select>
+      <select class="sel" id="fSt" aria-label="Trạng thái"><option value="ALL">Mọi trạng thái</option><option value="new">Chưa học</option><option value="learn">Đang học</option><option value="done">Đã thuộc</option></select>
+      <button class="tog" data-act="favOnly" id="tgFav"></button>
+      <button class="tog" data-act="veil" id="tgVeil"></button>
+    </div>
+    <div class="row"><span class="meta" id="count"></span><button class="mini" data-act="shuffleList">Xáo trộn</button></div>
+  </div>
+  <div id="results"></div>
+  <div id="sentinel" style="height:1px"></div>
+  <div class="empty" id="empty" hidden><span id="icEmpty"></span><h3>Không tìm thấy mục phù hợp</h3><p>Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p><p style="margin-top:12px"><button class="btn" data-act="resetF">Xóa bộ lọc</button></p></div>
+</section>
+
+<!-- HỌC -->
+<section id="v-study" hidden><div class="stage" id="study"></div></section>
+<!-- LUYỆN TẬP -->
+<section id="v-quiz" hidden><div class="stage" id="quiz"></div></section>
+<!-- KỂ CHUYỆN -->
+<section id="v-story" hidden><div class="stage" id="story"></div></section>
+<section id="v-ex" hidden><div class="stage" id="xr"></div></section>
+<!-- NGỮ PHÁP -->
+<section id="v-gram" hidden>
+  <div class="hero"><div class="hero-in">
+    <div><h1>Ôn nhanh ngữ pháp A1 – C1</h1><p>Công thức, cách dùng, ví dụ có dịch và lỗi thường gặp cho từng chủ điểm.</p></div>
+    <div class="search"><span id="icGS"></span><input id="gq" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm chủ điểm: present perfect, điều kiện, so sánh…" aria-label="Tìm chủ điểm"><button class="clr ib" id="gclr" data-act="gclear" hidden aria-label="Xóa"></button></div>
+    <div class="hstats" id="gstats"></div>
+  </div></div>
+  <div class="toolbar gwrap">
+    <div class="chips" id="gLv"></div>
+    <div class="chips" id="gCat"></div>
+    <div class="row"><span class="meta" id="gCount"></span><div class="filters"><button class="tog" data-act="gReviewed" id="tgRev"></button><button class="mini" data-act="gExpand">Mở tất cả</button><button class="mini" data-act="gCollapse">Thu gọn</button></div></div>
+  </div>
+  <div id="gList"></div>
+</section>
+<!-- TIẾN ĐỘ -->
+<section id="v-stats" hidden><div id="stats"></div></section>
+</main>
+<footer>Phím tắt: <b>/</b> tìm kiếm · Học: <b>Space</b> lật thẻ, <b>1–4</b> đánh giá · Luyện tập: <b>1–4</b> chọn, <b>Enter</b> tiếp tục</footer>
+<div class="toast" id="toast"></div>
+
+<!--@scripts-->
+</body>
+</html>

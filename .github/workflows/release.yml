@@ -1,0 +1,23 @@
+name: Release standalone file
+
+# Attach the single-file offline build to a GitHub Release when you push a tag such as v1.1.0
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/vocabmaster-standalone.html
+          generate_release_notes: true
