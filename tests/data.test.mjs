@@ -65,3 +65,21 @@ test('UI dictionary: English values contain no Vietnamese', () => {
   assert.ok(Object.keys(dict).length > 200);
   for (const [k, v] of Object.entries(dict)) assert.ok(!VI.test(v), `bad value for "${k}"`);
 });
+
+test('idioms & slang bank: schema, situations, examples contain the expression', () => {
+  const idi = readJson('src/data/idioms.json');
+  const SIT = new Set(['work', 'chat', 'money', 'feel', 'win', 'love', 'opin', 'prob', 'online', 'food', 'time', 'react']);
+  assert.ok(idi.length >= 250);
+  const ids = new Set(), seen = new Set();
+  for (const x of idi) {
+    assert.ok(!ids.has(x.id), `dup id ${x.id}`); ids.add(x.id);
+    assert.ok(!seen.has(x.p.toLowerCase()), `dup phrase ${x.p}`); seen.add(x.p.toLowerCase());
+    assert.ok(['idiom', 'slang'].includes(x.t) && SIT.has(x.sit), `bad type/situation ${x.p}`);
+    assert.ok(['formal', 'neutral', 'informal', 'vulgar'].includes(x.reg), `bad register ${x.p}`);
+    assert.ok(['A1', 'A2', 'B1', 'B2', 'C1'].includes(x.lv), `bad level ${x.p}`);
+    assert.ok(x.vi && x.en && x.note?.vi && x.note?.en, `missing text ${x.p}`);
+    assert.ok(x.ex.length >= 2 && x.dlg.length >= 2, `too few examples ${x.p}`);
+    assert.ok(x.ex[0][0].toLowerCase().includes(x.form.toLowerCase()), `form not in example: ${x.p}`);
+  }
+  for (const s of SIT) assert.ok(idi.filter((x) => x.sit === s).length >= 10, `thin situation ${s}`);
+});

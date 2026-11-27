@@ -23,7 +23,7 @@ export const APP_JS = [
   'i18n/dictionary.js', 'i18n/i18n.js',
   'core/data.js', 'core/state.js', 'core/utils.js',
   'features/dictionary.js', 'features/study.js', 'features/quiz.js', 'features/story.js',
-  'features/grammar.js', 'features/exercises.js', 'features/stats.js',
+  'features/grammar.js', 'features/idioms.js', 'features/exercises.js', 'features/stats.js',
   'app/events.js', 'app/init.js',
 ];
 export const EXERCISE_JS = ['exercises/engine.js', 'exercises/banks.js'];
@@ -35,6 +35,7 @@ const DATA = {
   grammarEn: 'grammar.en.json',
   storiesEn: 'stories.en.json',
   explanationsEn: 'explanations.en.json',
+  idioms: 'idioms.json',
   bank: 'exercise-bank.json',
 };
 

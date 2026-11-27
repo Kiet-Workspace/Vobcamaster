@@ -30,6 +30,7 @@ npm run build      # → dist/
 
 `dist/` contains:
 
+- **Idioms & Slang bank** — 269 expressions by situation, with examples, dialogues and a quiz.
 - `index.html` + `assets/` – the multi-file site (with service worker → installable, works offline)
 - `vocabmaster-standalone.html` – **one self-contained file**, double-click to use offline
 

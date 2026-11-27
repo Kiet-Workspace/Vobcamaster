@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TARGETS = ['index.html', 'vocabmaster-standalone.html'].map((f) => pathToFileURL(join(ROOT, 'dist', f)).href);
-const TABS = ['dict', 'study', 'quiz', 'story', 'gram', 'ex', 'stats'];
+const TABS = ['dict', 'study', 'quiz', 'story', 'gram', 'idi', 'ex', 'stats'];
 
 const browser = await chromium.launch();
 let failures = 0;
@@ -24,7 +24,7 @@ async function scanVietnamese(page) {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
       const e = n.parentElement;
-      if (!e || /^(SCRIPT|STYLE)$/.test(e.tagName) || e.closest('[hidden],#langBtn') || getComputedStyle(e).display === 'none') continue;
+      if (!e || /^(SCRIPT|STYLE)$/.test(e.tagName) || e.closest('[hidden],#langBtn,.idc .note') || getComputedStyle(e).display === 'none') continue;
       if (VI.test(n.nodeValue) && !/café/.test(n.nodeValue)) out.add(n.nodeValue.trim().slice(0, 80));
     }
     document.querySelectorAll('[placeholder],[title],[aria-label]').forEach((e) => {
@@ -64,6 +64,14 @@ for (const url of TARGETS) {
         await page.waitForSelector('#qfb .fb');
         await check('quiz-feedback-' + m);
       }
+
+      // idioms: filter, details, save, quiz
+      await page.reload(); await page.click('.tab[data-tab=idi]');
+      await page.click('#iSit .chip:nth-child(3)'); await check('idioms-filter');
+      await page.click('#iList details summary'); await check('idioms-open');
+      await page.click('#iList [data-act=ifav]');
+      await page.click('[data-act=iquiz]'); await check('idioms-quiz');
+      await page.keyboard.press('1'); await page.waitForSelector('#iqfb .fb'); await check('idioms-quiz-fb');
 
       // grammar + exercises (typed answers: Enter key and Check button)
       await page.reload(); await page.click('.tab[data-tab=gram]'); await page.click('[data-act=gExpand]'); await check('grammar-open');
@@ -105,17 +113,33 @@ for (const url of TARGETS) {
   await page.close();
 }
 
-// mobile: no horizontal scroll
-{
-  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+// mobile (touch, 3 widths): no horizontal scroll, bottom tab bar pinned & readable, exercises usable
+for (const lang of ['vi', 'en']) for (const width of [320, 360, 390]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 700 }, hasTouch: true, isMobile: true });
+  await ctx.addInitScript((l) => { try { localStorage.setItem('vm_lang', l); } catch {} }, lang);
+  const page = await ctx.newPage();
   await page.goto(TARGETS[0]);
-  for (const t of TABS) {
-    await page.click(`.tab[data-tab=${t}]`);
-    const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-    if (over) { failures++; console.error(`✗ horizontal scroll on mobile (${t})`); }
+  const problems = [];
+  const chk = async (tag) => {
+    const r = await page.evaluate((width) => {
+      const W = document.documentElement.clientWidth;
+      const nav = document.querySelector('.tabs').getBoundingClientRect();
+      return { over: document.documentElement.scrollWidth - W, navGap: Math.round(nav.bottom - innerHeight),
+        clipped: width >= 360 && [...document.querySelectorAll(".tab .lbl")].some((l) => l.scrollWidth > l.clientWidth + 1) };
+    }, width);
+    if (r.over > 0 || r.navGap !== 0 || r.clipped) problems.push(`${tag} ${JSON.stringify(r)}`);
+  };
+  for (const t of TABS) { await page.tap(`.tab[data-tab=${t}]`); await chk(t); }
+  await page.tap('.tab[data-tab=study]'); await page.tap('[data-act=sStart]'); await chk('flashcard'); await page.tap('.fc'); await chk('flashcard-back');
+  await page.reload(); await page.tap('.tab[data-tab=ex]'); await page.tap('[data-act=xall]'); await page.tap('[data-act=xstart]');
+  for (let i = 0; i < 4; i++) {
+    await chk('exercise' + i);
+    if (await page.$('#xi')) { await page.fill('#xi', 'zz'); await page.keyboard.press('Enter'); } else await page.tap('[data-act=xans]');
+    await chk('exercise-feedback' + i);
+    const n = await page.$('[data-act=xnext]'); if (!n) break; await n.tap();
   }
-  console.log('✓ mobile layout checked');
-  await page.close();
+  if (problems.length) { failures++; console.error(`✗ mobile ${lang} ${width}px: ${problems.join(' | ')}`); } else console.log(`✓ mobile ${lang} ${width}px`);
+  await ctx.close();
 }
 
 await browser.close();

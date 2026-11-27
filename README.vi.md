@@ -7,6 +7,7 @@ Không framework, không phụ thuộc khi chạy – HTML/CSS/JS thuần, tri�
 
 ## Tính năng
 
+- **Ngân hàng Thành ngữ & Slang** — 269 mục theo tình huống, kèm ví dụ, hội thoại và quiz.
 - **Từ điển:** 3000+ từ/cụm từ, phiên âm IPA, nghĩa tiếng Việt, định nghĩa Anh–Anh, ví dụ; lọc theo chủ đề/cấp độ/loại từ/trạng thái.
 - **Học:** thẻ ghi nhớ lặp lại ngắt quãng (Chưa nhớ / Khó / Nhớ / Dễ).
 - **Luyện tập:** 4 dạng quiz (Anh→Việt, Việt→Anh, điền từ chọn, điền từ gõ).

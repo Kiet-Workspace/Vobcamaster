@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="VocabMaster – 3000+ English words and phrases with IPA, spaced repetition, quizzes, grammar review (A1–C1) and an unlimited grammar-exercise generator. Works offline.">
 <meta name="theme-color" content="#4f46e5">
@@ -20,6 +20,7 @@
     <button class="tab" data-act="tab" data-tab="quiz"><span id="icT3"></span><span class="lbl">Luyện tập</span></button>
     <button class="tab" data-act="tab" data-tab="story"><span id="icT5"></span><span class="lbl">Kể chuyện</span></button>
     <button class="tab" data-act="tab" data-tab="gram"><span id="icT6"></span><span class="lbl">Ngữ pháp</span></button>
+    <button class="tab" data-act="tab" data-tab="idi"><span id="icT8"></span><span class="lbl">Thành ngữ</span></button>
     <button class="tab" data-act="tab" data-tab="ex" title="Bài tập ngữ pháp"><span id="icT7"></span><span class="lbl">Bài tập</span></button>
     <button class="tab" data-act="tab" data-tab="stats"><span id="icT4"></span><span class="lbl">Tiến độ</span></button>
   </nav>
@@ -32,7 +33,7 @@
 <section id="v-dict">
   <div class="hero"><div class="hero-in">
     <div><h1>Từ vựng tiếng Anh thông dụng</h1><p>Mỗi mục có nghĩa tiếng Việt, định nghĩa Anh–Anh và một câu ví dụ hoàn chỉnh.</p></div>
-    <div class="search"><span id="icSearch"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm từ, nghĩa tiếng Việt hoặc định nghĩa…" aria-label="Tìm kiếm"><button class="clr ib" id="clr" data-act="clear" hidden aria-label="Xóa"></button></div>
+    <div class="search"><span id="icSearch"></span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm từ, nghĩa hoặc định nghĩa…" aria-label="Tìm kiếm"><button class="clr ib" id="clr" data-act="clear" hidden aria-label="Xóa"></button></div>
     <div class="hstats" id="hstats"></div>
   </div></div>
   <div class="toolbar">
@@ -58,11 +59,27 @@
 <!-- KỂ CHUYỆN -->
 <section id="v-story" hidden><div class="stage" id="story"></div></section>
 <section id="v-ex" hidden><div class="stage" id="xr"></div></section>
+<!-- THÀNH NGỮ & SLANG -->
+<section id="v-idi" hidden>
+  <div class="hero"><div class="hero-in">
+    <div><h1>Thành ngữ &amp; Slang thông dụng</h1><p>Những cụm từ người bản xứ thật sự dùng, chia theo tình huống, kèm ví dụ và hội thoại thực tế.</p></div>
+    <div class="search"><span id="icIS"></span><input id="iq" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm cụm từ, nghĩa hoặc ví dụ…" aria-label="Tìm kiếm"><button class="clr ib" id="iclr" data-act="iclear" hidden aria-label="Xóa"></button></div>
+    <div class="hstats" id="iStats"></div>
+  </div></div>
+  <div id="iBrowse">
+    <div class="toolbar gwrap">
+      <div class="chips" id="iSit"></div>
+      <div class="row"><span class="meta" id="iCount"></span><div class="ifil"><select class="sel" id="iType" aria-label="Loại từ"></select><select class="sel" id="iReg" aria-label="Sắc thái"></select><button class="tog" data-act="itog" id="tgSaved"></button><button class="btn pri" data-act="iquiz">Làm quiz</button></div></div>
+    </div>
+    <div class="grid" id="iList"></div>
+  </div>
+  <div class="stage" id="iQuiz" hidden></div>
+</section>
 <!-- NGỮ PHÁP -->
 <section id="v-gram" hidden>
   <div class="hero"><div class="hero-in">
     <div><h1>Ôn nhanh ngữ pháp A1 – C1</h1><p>Công thức, cách dùng, ví dụ có dịch và lỗi thường gặp cho từng chủ điểm.</p></div>
-    <div class="search"><span id="icGS"></span><input id="gq" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm chủ điểm: present perfect, điều kiện, so sánh…" aria-label="Tìm chủ điểm"><button class="clr ib" id="gclr" data-act="gclear" hidden aria-label="Xóa"></button></div>
+    <div class="search"><span id="icGS"></span><input id="gq" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm chủ điểm ngữ pháp…" aria-label="Tìm chủ điểm"><button class="clr ib" id="gclr" data-act="gclear" hidden aria-label="Xóa"></button></div>
     <div class="hstats" id="gstats"></div>
   </div></div>
   <div class="toolbar gwrap">

@@ -4,9 +4,11 @@
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const KEY='vm_v1';
-let P={w:{},fav:{},days:{},stories:[],gram:{},ex:{seen:[],n:0,ok:0,by:{},sel:[]},set:{n:10,auto:false}};
+let P={w:{},fav:{},days:{},stories:[],gram:{},ex:{seen:[],n:0,ok:0,by:{},sel:[]},idi:{fav:{},known:{}},set:{n:10,auto:false}};
+/** Validates/normalises a saved-state object (used by load() and by progress import). */
+function normState(o){const obj=v=>(v&&typeof v==='object'&&!Array.isArray(v))?v:{};return {w:obj(o.w),fav:obj(o.fav),days:obj(o.days),stories:Array.isArray(o.stories)?o.stories:[],gram:obj(o.gram),ex:exNorm(o.ex),idi:{fav:obj(obj(o.idi).fav),known:obj(obj(o.idi).known)},set:Object.assign({n:10,auto:false},o.set)};}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function load(){const r=store.get(KEY)||stashP();if(r){try{const o=JSON.parse(r);P={w:o.w||{},fav:o.fav||{},days:o.days||{},stories:Array.isArray(o.stories)?o.stories:[],gram:(o.gram&&typeof o.gram==='object')?o.gram:{},ex:exNorm(o.ex),set:Object.assign({n:10,auto:false},o.set)};}catch(e){}}}
+function load(){const r=store.get(KEY)||stashP();if(r){try{const o=JSON.parse(r);P=normState(o);}catch(e){}}}
 const save=()=>store.set(KEY,JSON.stringify(P));
 const today=()=>{const n=new Date();return Math.floor((n.getTime()-n.getTimezoneOffset()*6e4)/864e5);};
 const IV=[0,1,3,7,14,30];
